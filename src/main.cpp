@@ -113,6 +113,7 @@ void renderPage() {
   }
 
   tft.fillScreen(TFT_WHITE);
+  TJpgDec.setCallback(jpegOutput); // Required: send decoded JPEG blocks to the TFT
   TJpgDec.setJpgScale(4); // 960x1280 source -> 240x320 output
   TJpgDec.setSwapBytes(true);
   TJpgDec.drawSdJpg(0, 0, path.c_str());
