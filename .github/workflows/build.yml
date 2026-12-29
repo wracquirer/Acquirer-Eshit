@@ -1,0 +1,29 @@
+name: Build ESP32 Firmware
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with PlatformIO
+        uses: n-vr/arduino-ci-action@v1
+        with:
+          platformio: true
+          cli-version: latest
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: acquirer-eshit-esp32s3-firmware
+          path: .pio/build/esp32s3_n16r8/firmware.bin
+          if-no-files-found: error
+          retention-days: 30
