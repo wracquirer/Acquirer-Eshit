@@ -5,9 +5,9 @@
 #include <TJpg_Decoder.h>
 #include <XPT2046_Touchscreen.h>
 
-static constexpr int PIN_SCK = 12;
-static constexpr int PIN_MISO = 13;
-static constexpr int PIN_MOSI = 11;
+static constexpr int SD_SPI_SCK = 12;
+static constexpr int SD_SPI_MISO = 13;
+static constexpr int SD_SPI_MOSI = 11;
 static constexpr int PIN_TFT_BL = 15;
 static constexpr int PIN_TOUCH_CS = 10;
 static constexpr int PIN_TOUCH_IRQ = 5;
@@ -171,7 +171,7 @@ void setup() {
   pinMode(PIN_SELECT, INPUT_PULLUP);
   pinMode(PIN_BACK, INPUT_PULLUP);
 
-  SPI.begin(PIN_SCK, PIN_MISO, PIN_MOSI);
+  SPI.begin(SD_SPI_SCK, SD_SPI_MISO, SD_SPI_MOSI);
   tft.init();
   tft.setRotation(0);
   tft.fillScreen(TFT_BLACK);
